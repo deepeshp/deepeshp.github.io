@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site.title }} &middot; {{ site.tagline }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+</head>
+
+<body>
+
+  <div class="row">
+    <div class="large-12 large-centered columns">
+      <header class="masthead">
+        <img src="{{ '/public/profile.jpg' | relative_url }}" alt="{{ site.title }}">
+      </header>
+    </div>
+  </div>
+
+  <div class="row">
+
+    <div class="large-6 large-offset-3 columns">
+
+      {{ content }}
+
+      <footer>
+        <h2>Get In Touch!</h2>
+        <p>
+          The easiest way to reach me is on <a href="https://www.linkedin.com/in/{{ site.linkedin }}/">LinkedIn</a>.
+          My code is on <a href="https://github.com/{{ site.github }}">GitHub</a>.
+        </p>
+        <p class="copyright">
+          Design based on <a href="https://github.com/jamigibbs/portfolio">Jami Gibbs' portfolio template</a> (MIT).
+        </p>
+      </footer>
+
+    </div>
+
+    <div class="large-2 large-offset-1 columns social">
+      <ul>
+        <li>
+          <a href="https://github.com/{{ site.github }}" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/{{ site.linkedin }}/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+</body>
+
+</html>

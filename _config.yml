@@ -1,0 +1,16 @@
+# Site settings
+title: Deepesh Pandey
+tagline: Software Engineer
+description: Deepesh Pandey, software engineer at Amazon in Dublin.
+
+github: deepeshp
+linkedin: deepeshpdy
+
+# Projects live in _projects/, one markdown file each.
+# They are listed on the home page only, so no separate pages are generated.
+collections:
+  projects:
+    output: false
+
+exclude:
+  - README.md

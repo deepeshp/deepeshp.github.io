@@ -1,89 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
+---
+layout: default
+---
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deepesh Pandey &middot; Software Engineer</title>
-  <meta name="description" content="Deepesh Pandey, software engineer at Amazon in Dublin.">
-  <link rel="stylesheet" href="styles.css">
-</head>
+<div class="content-section">
+  <p>
+    Hi, I'm Deepesh. I'm a software engineer at Amazon in Dublin, where I look after one of the
+    key-value stores behind Amazon's retail website. It handles around 78 million requests a second,
+    so a lot of my work is about keeping it fast and making it fix itself when something breaks. One
+    thing I built there is a service that swaps out failing hosts on its own, around 500 a week,
+    without anyone having to step in.
+  </p>
+  <p>
+    Before Amazon I spent a few years in Munich, doing my master's at TU Munich and later co-founding
+    a small startup there. Earlier I worked on Samsung KNOX and the Tapzo Android app in India, and
+    spent a winter at Tel Aviv University working on auction algorithms. I still like problems where
+    computer science runs into economics.
+  </p>
+</div>
 
-<body>
+<main>
+  <h2>Latest Work</h2>
 
-  <div class="row">
-    <div class="large-12 large-centered columns">
-      <header class="masthead">
-        <img src="public/profile.jpg" alt="Deepesh Pandey">
-      </header>
-    </div>
+  {% assign projects = site.projects | sort: "order" %}
+  {% for project in projects %}
+  <div class="project-post">
+    <h3><a href="{{ project.link }}">{{ project.title }}</a></h3>
+    {{ project.content }}
+    <ul>
+      <li>
+        <a href="{{ project.link }}" aria-label="{{ project.title }}"><i class="{{ project.icon | default: 'fa fa-link' }}"></i></a>
+      </li>
+    </ul>
+    <hr />
   </div>
-
-  <div class="row">
-
-    <div class="large-6 large-offset-3 columns">
-
-      <div class="content-section">
-        <p>
-          Hi, I'm Deepesh. I'm a software engineer at Amazon in Dublin, where I look after one of the
-          key-value stores behind Amazon's retail website. It handles around 78 million requests a second,
-          so a lot of my work is about keeping it fast and making it fix itself when something breaks. One
-          thing I built there is a service that swaps out failing hosts on its own, around 500 a week,
-          without anyone having to step in.
-        </p>
-        <p>
-          Before Amazon I spent a few years in Munich, doing my master's at TU Munich and later co-founding
-          a small startup there. Earlier I worked on Samsung KNOX and the Tapzo Android app in India, and
-          spent a winter at Tel Aviv University working on auction algorithms. I still like problems where
-          computer science runs into economics.
-        </p>
-      </div>
-
-      <main>
-        <h2>Latest Work</h2>
-
-        <div class="project-post">
-          <h3><a href="https://gitlab.com/aossie/Agora/blob/master/doc/GSOC/2017/deepeshpandey.md">Agora</a></h3>
-          <p>
-            Agora is an open-source library for counting votes in elections, built by AOSSIE. During Google
-            Summer of Code 2017 I added more than 30 voting algorithms from recent social choice research to it,
-            so it can count many more kinds of elections than before.
-          </p>
-          <ul>
-            <li>
-              <a href="https://gitlab.com/aossie/Agora/blob/master/doc/GSOC/2017/deepeshpandey.md" aria-label="GitLab"><i class="fab fa-gitlab"></i></a>
-            </li>
-          </ul>
-          <hr />
-        </div>
-      </main>
-
-      <footer>
-        <h2>Get In Touch!</h2>
-        <p>
-          The easiest way to reach me is on <a href="https://www.linkedin.com/in/deepeshpdy/">LinkedIn</a>.
-          My code is on <a href="https://github.com/deepeshp">GitHub</a>.
-        </p>
-        <p class="copyright">
-          Design based on <a href="https://github.com/jamigibbs/portfolio">Jami Gibbs' portfolio template</a> (MIT).
-        </p>
-      </footer>
-
-    </div>
-
-    <div class="large-2 large-offset-1 columns social">
-      <ul>
-        <li>
-          <a href="https://github.com/deepeshp" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/deepeshpdy/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        </li>
-      </ul>
-    </div>
-
-  </div>
-
-</body>
-
-</html>
+  {% endfor %}
+</main>
